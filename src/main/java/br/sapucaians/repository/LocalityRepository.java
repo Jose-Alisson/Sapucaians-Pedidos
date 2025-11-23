@@ -8,7 +8,7 @@ import java.util.Optional;
 
 public interface LocalityRepository extends JpaRepository<Locality, Long> {
 
-    @Query(value = "select * from localidades a where lower(a.name) = lower(?1)", nativeQuery = true)
+    @Query(value = "select * from localities a where lower(a.name) = lower(?1)", nativeQuery = true)
     Optional<Locality> findByName(String name);
 
     @Query(value = "select price from localities where id=?1", nativeQuery = true)

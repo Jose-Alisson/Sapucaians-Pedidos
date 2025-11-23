@@ -13,7 +13,7 @@ import static jakarta.persistence.CascadeType.REMOVE;
 @Entity
 @Table(name = "at_manager")
 @Data
-public class AtributesManager {
+public class AttributesManager {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -25,7 +25,12 @@ public class AtributesManager {
 
     private int max;
 
-    @OneToMany(cascade = {PERSIST, MERGE, DETACH, REMOVE}, fetch = FetchType.EAGER)
+    @OneToMany(cascade = ALL, fetch = FetchType.EAGER)
+    @JoinTable(
+            name = "manager_attributes", // tabela intermediária
+            joinColumns = @JoinColumn(name = "manager_id"), // FK para AttributesManager
+            inverseJoinColumns = @JoinColumn(name = "attribute_id") // FK para Attributes
+    )
     @Filter(name = "atributesList", condition = "is_disabled == false")
-    private List<Atributes> atributesList;
+    private List<Attributes> atributesList;
 }

@@ -15,19 +15,19 @@ public class LocalityController {
     @Autowired
     private LocalityService service;
 
-    @PreAuthorize("hasAuthority('role_admin')")
+    @PreAuthorize("hasAuthority('admin')")
     @PostMapping("/create")
     public ResponseEntity<?> create(@RequestBody Locality localidade){
         return ResponseEntity.ok(service.create(localidade));
     }
 
-    @PreAuthorize("hasAuthority('role_admin')")
+    @PreAuthorize("hasAuthority('admin')")
     @PutMapping("/{id}/update")
     public ResponseEntity<?> update(@PathVariable("id") Long id, @RequestBody LocalitySummaryDTO localidade){
         return ResponseEntity.ok(service.update(id, localidade));
     }
 
-    @PreAuthorize("hasAuthority('role_admin')")
+    @PreAuthorize("hasAuthority('admin')")
     @DeleteMapping("/{id}/delete")
     public ResponseEntity<?> delete(@PathVariable("id") Long id){
         service.delete(id);

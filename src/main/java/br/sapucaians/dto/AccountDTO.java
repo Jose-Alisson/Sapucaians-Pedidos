@@ -4,6 +4,6 @@ import lombok.Data;
 
 @Data
 public class AccountDTO {
-    private String user;
+    private String username;
     private String role;
 }

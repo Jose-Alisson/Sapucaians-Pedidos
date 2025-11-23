@@ -1,22 +1,23 @@
 package br.sapucaians.model;
 
+import br.sapucaians.generator.SapucaiansId;
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
 import lombok.Data;
 
 
 import jakarta.persistence.*;
 
+import java.io.Serializable;
 import java.util.List;
 
 @Entity
 @Data
-public class Amount {
+@Table(name = "amounts")
+public class Amount implements Serializable {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long Id;
+    @SapucaiansId
+    private String Id;
 
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "product_id")
@@ -27,5 +28,5 @@ public class Amount {
     private String observation;
 
     @ManyToMany(fetch = FetchType.EAGER)
-    private List<Atributes> atributes;
+    private List<Attributes> atributes;
 }

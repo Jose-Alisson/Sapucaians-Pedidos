@@ -49,7 +49,7 @@ public class AccountService {
         if (acc.isPresent()) {
             Account account_ = Account.builder().
                     id(acc.get().getId())
-                    .user(acc.get().getUser())
+                    .username(acc.get().getUsername())
                     .password(encoder.encode(account.getPassword()))
                     .role(account.getRole())
                     .authorities(acc.get().getAuthorities())
@@ -67,7 +67,7 @@ public class AccountService {
         if (acc.isPresent()) {
             Account account_ = Account.builder().
                     id(id)
-                    .user(account.getUser())
+                    .username(account.getUsername())
                     .password(encoder.encode(account.getPassword()))
                     .role(account.getRole())
                     .authorities(account.getAuthorities())
@@ -114,7 +114,7 @@ public class AccountService {
         return repository.findAll().stream().map(acc -> mapper.map(acc, AccountDTO.class)).toList();
     }
 
-    public String login(String user, String password, boolean isExpiry) {
+    public String login(String user, String password, boolean willExpire) {
         Optional<Account> acc = repository.findByUser(user);
 
         if (acc.isPresent()) {
@@ -127,9 +127,18 @@ public class AccountService {
 
             AccountDetail userDetails = (AccountDetail) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 
-            return jwtService.generateToken(userDetails, isExpiry);
+            return jwtService.generateToken(userDetails, willExpire);
         } else {
             throw new UsernameNotFoundException("Usuário não encontrado");
         }
+    }
+
+    public boolean hasAuthority(String authorityName) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth != null && auth.isAuthenticated()) {
+            return auth.getAuthorities().stream()
+                    .anyMatch(granted -> granted.getAuthority().equals(authorityName));
+        }
+        return false;
     }
 }

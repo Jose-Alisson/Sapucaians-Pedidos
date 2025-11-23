@@ -12,6 +12,7 @@ import static jakarta.persistence.CascadeType.*;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@Table(name = "products")
 public class Product {
 
     @Id
@@ -34,7 +35,7 @@ public class Product {
     private boolean available;
 
     @OneToMany(cascade = ALL, fetch = FetchType.EAGER)
-    private List<AtributesManager> managers;
+    private List<AttributesManager> managers;
 
     private boolean isDisabled;
 }

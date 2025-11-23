@@ -8,9 +8,9 @@ import java.util.Optional;
 
 public interface AccountRepository extends JpaRepository<Account, Long> {
 
-    @Query(value = "select * from account where user = ?1", nativeQuery = true)
+    @Query(value = "select * from accounts where username = ?1", nativeQuery = true)
     Optional<Account> findByUser(String user);
 
-    @Query(value = "select id from account where user = ?1", nativeQuery = true)
+    @Query(value = "select id from accounts where username = ?1", nativeQuery = true)
     Long getIdByUserName(String user);
 }

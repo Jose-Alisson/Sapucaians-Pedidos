@@ -62,6 +62,7 @@ public class ProductService {
 
             //productDTO.getAdditional().stream().map(manager -> mapper.map(manager, AdditionalManager.class)).toList()
 
+            System.out.println(product_);
             return repository.save(product_);
         }
 

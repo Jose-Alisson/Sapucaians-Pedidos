@@ -46,7 +46,7 @@ public class JwtService {
     public String generateToken(AccountDetail userDetails, boolean willExpire) {
         var roles = SecurityContextHolder.getContext().getAuthentication().getAuthorities().stream().map(GrantedAuthority::getAuthority).toList();
 
-        if(!willExpire && roles.contains("role_admin")){
+        if(!willExpire && roles.contains("admin")){
             return createTokenNotExpiry(userDetails);
         }
 
@@ -59,7 +59,7 @@ public class JwtService {
         return JWT.create()
                 .withSubject(userDetails.getUsername())
                 .withIssuedAt(new Date(System.currentTimeMillis()))
-                .withClaim("roles", userDetails.getAuthorities().stream().map(GrantedAuthority::getAuthority).toList())
+                .withClaim("authorities", userDetails.getAuthorities().stream().map(GrantedAuthority::getAuthority).toList())
                 .sign(algorithm);
     }
 
@@ -75,7 +75,7 @@ public class JwtService {
         return JWT.create()
                 .withSubject(userDetails.getUsername())
                 .withIssuedAt(new Date(System.currentTimeMillis()))
-                .withClaim("roles", userDetails.getAuthorities().stream().map(GrantedAuthority::getAuthority).toList())
+                .withClaim("authorities", userDetails.getAuthorities().stream().map(GrantedAuthority::getAuthority).toList())
                 .withExpiresAt(new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 10))  // 10 horas de validade
                 .sign(algorithm);
     }

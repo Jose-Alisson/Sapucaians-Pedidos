@@ -9,6 +9,9 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @RestController
 @RequestMapping("/products")
 public class ProductController {
@@ -16,26 +19,41 @@ public class ProductController {
     @Autowired
     private ProductService service;
 
-    @PreAuthorize("hasAuthority('role_admin')")
+    @PreAuthorize("hasAuthority('admin')")
     @PostMapping("/create")
     public ResponseEntity<?> create(@RequestBody Product product){
         return ResponseEntity.ok(service.create(product));
     }
 
-    @PreAuthorize("hasAuthority('role_admin')")
+    @PreAuthorize("hasAuthority('admin')")
+    @PostMapping("/create/all")
+    public ResponseEntity<?> createAll(@RequestBody List<Product> products){
+       List<Product> saved = new ArrayList<>();
+       products.forEach(p -> {
+           try {
+               saved.add(service.create(p));
+           } catch (Exception ex){
+               System.out.println(ex);
+           }
+       });
+
+       return ResponseEntity.ok(saved);
+    }
+
+    @PreAuthorize("hasAuthority('admin')")
     @PutMapping("/{id}/update")
     public ResponseEntity<?> update(@PathVariable("id") Long id,@RequestBody Product produto){
         return ResponseEntity.ok(service.update(id, produto));
     }
 
-    @PreAuthorize("hasAuthority('role_admin')")
+    @PreAuthorize("hasAuthority('admin')")
     @DeleteMapping("/{id}/delete")
     public ResponseEntity<?> delete(@PathVariable("id") Long id){
         service.delete(id);
         return ResponseEntity.ok("");
     }
 
-    @PreAuthorize("hasAuthority('role_admin')")
+    @PreAuthorize("hasAuthority('admin')")
     @PostMapping("/{id}/disable")
     public ResponseEntity<?> disable(@PathVariable("id") Long id){
         service.disable(id);

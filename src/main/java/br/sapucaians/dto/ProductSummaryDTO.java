@@ -1,6 +1,6 @@
 package br.sapucaians.dto;
 
-import br.sapucaians.model.AtributesManager;
+import br.sapucaians.model.AttributesManager;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;

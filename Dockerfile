@@ -1,5 +1,5 @@
 # Etapa 1: Build com Maven
-FROM maven:3.8.5-openjdk-17 AS build
+FROM maven:3.9.7-eclipse-temurin-21-alpine AS build
 
 # Define o diretório de trabalho
 WORKDIR /main
@@ -10,7 +10,7 @@ COPY . .
 # Executa o build da aplicação
 RUN mvn clean package -DskipTests
 
-FROM openjdk:19-alpine
+FROM eclipse-temurin:21-jre-alpine
 LABEL authors="José Alisson"
 
 ARG URL

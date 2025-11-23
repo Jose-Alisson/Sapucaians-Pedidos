@@ -1,6 +1,6 @@
 package br.sapucaians.dto;
 
-import br.sapucaians.model.Atributes;
+import br.sapucaians.model.Attributes;
 import br.sapucaians.model.Product;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -14,7 +14,7 @@ import java.util.List;
 @NoArgsConstructor
 public class AmountDetailDTO {
 
-    private Long Id;
+    private String Id;
 
     private ProductSummaryDTO product;
 
@@ -22,5 +22,5 @@ public class AmountDetailDTO {
 
     private String observation;
 
-    private List<Atributes> atributes;
+    private List<Attributes> atributes;
 }

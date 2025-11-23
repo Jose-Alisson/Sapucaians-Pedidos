@@ -25,7 +25,7 @@ public class AccountDetail implements UserDetails {
     public Collection<? extends GrantedAuthority> getAuthorities() {
         List<GrantedAuthority> rules = new ArrayList<>();
 
-        rules.add(new SimpleGrantedAuthority("role_" + account.getRole()));
+        rules.add(new SimpleGrantedAuthority(account.getRole()));
 
         if (account.getAuthorities() == null) {
             account.setAuthorities(new HashSet<>());
@@ -45,7 +45,7 @@ public class AccountDetail implements UserDetails {
 
     @Override
     public String getUsername() {
-        return account.getUser();
+        return account.getUsername();
     }
 
     @Override

@@ -2,6 +2,7 @@ package br.sapucaians.dto;
 
 import br.sapucaians.enums.OrderStatus;
 import br.sapucaians.model.Amount;
+import com.fasterxml.jackson.databind.JsonNode;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -21,11 +22,11 @@ public class OrderDetailDTO {
 
     private List<AmountDetailDTO> amounts;
 
-    private String payment;
+    private PaymentDetailDTO payment;
 
-    private String address;
+    private JsonNode address;
 
-    private String profile;
+    private JsonNode profile;
 
     private OrderStatus status;
 }

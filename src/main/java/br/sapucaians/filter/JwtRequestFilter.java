@@ -8,6 +8,7 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.GrantedAuthority;
@@ -54,7 +55,7 @@ public class JwtRequestFilter extends OncePerRequestFilter {
                 Map<String , Claim> claims = jwtService.decodeToken(token).getClaims();  // Extrai todas as claims do JWT
 
                 // Neste exemplo, extraímos as permissões do token diretamente
-                List<String> roles = claims.get("roles").asList(String.class);  // Supondo que o JWT contenha uma claim "roles"
+                List<String> roles = claims.get("authorities").asList(String.class);  // Supondo que o JWT contenha uma claim "roles"
 
                 if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
                     // Cria uma lista de authorities (roles) para o usuário

@@ -51,7 +51,7 @@ public class WebSecurityConfigure {
                         .requestMatchers("/locality/", "/locality/byName", "/locality/detail").permitAll()
                         .requestMatchers("/ws/**").permitAll() // Libera o endpoint WebSocket
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll() // Permite requisições OPTIONS
-                        .anyRequest().authenticated() // Assegura que outras requisições precisam de autenticação
+                        .anyRequest().permitAll() // Assegura que outras requisições precisam de autenticação
                 ).addFilterBefore(new OncePerRequestFilter() {
                     @Override
                     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {

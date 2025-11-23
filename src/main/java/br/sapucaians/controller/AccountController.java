@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/accounts")
-@CrossOrigin(origins = "*", allowedHeaders = "*")
 public class AccountController {
 
     @Autowired
@@ -29,7 +28,7 @@ public class AccountController {
         return ResponseEntity.ok(service.updateMe(account));
     }
 
-    @PreAuthorize("hasAuthority('role_admin')")
+    @PreAuthorize("hasAuthority('admin')")
     @PutMapping("/{id}/update")
     public ResponseEntity<?> update(@PathVariable("id") Long id, @RequestBody Account account){
         return ResponseEntity.ok(service.update(id, account));
@@ -39,9 +38,9 @@ public class AccountController {
     public ResponseEntity<String> login(
             @RequestParam("user") String user,
             @RequestParam("password") String password,
-            @RequestParam(value = "isExpiry", required = false, defaultValue = "true") boolean isExpiry) {
+            @RequestParam(value = "expire", required = false, defaultValue = "true") boolean expire) {
 
-        return ResponseEntity.ok(service.login(user, password, isExpiry));
+        return ResponseEntity.ok(service.login(user, password, expire));
     }
 
     @DeleteMapping("/delete")
@@ -50,7 +49,7 @@ public class AccountController {
         return ResponseEntity.ok("");
     }
 
-    @PreAuthorize("hasAuthority('role_admin')")
+    @PreAuthorize("hasAuthority('admin')")
     @DeleteMapping("/{id}/delete")
     public ResponseEntity<?> delete(@PathVariable("id") Long id){
         service.delete(id);

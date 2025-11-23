@@ -9,9 +9,9 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>br.sapucaians</groupId>
-	<artifactId>sapucians</artifactId>
-	<version>1.0.3-SNAPSHOT</version>
-	<name>sapucians</name>
+	<artifactId>sapucaians</artifactId>
+	<version>1.1.0-SNAPSHOT</version>
+	<name>sapucaians</name>
 	<description>Demo project for Spring Boot</description>
 	<url/>
 	<licenses>
@@ -27,7 +27,7 @@
 		<url/>
 	</scm>
 	<properties>
-		<java.version>17</java.version>
+		<java.version>21</java.version>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -63,6 +63,12 @@
 			<artifactId>mysql-connector-j</artifactId>
 			<scope>runtime</scope>
 		</dependency>
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>42.7.7</version>
+            <scope>runtime</scope>
+        </dependency>
 		<dependency>
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
@@ -85,6 +91,11 @@
 			<artifactId>modelmapper</artifactId>
 			<version>3.2.0</version>
 		</dependency>
+        <dependency>
+            <groupId>org.modelmapper.extensions</groupId>
+            <artifactId>modelmapper-jackson</artifactId>
+            <version>3.2.4</version>
+        </dependency>
 		<dependency>
 			<groupId>io.jsonwebtoken</groupId>
 			<artifactId>jjwt-api</artifactId>
@@ -100,7 +111,37 @@
 			<artifactId>jjwt-impl</artifactId>
 			<version>0.11.5</version>
 		</dependency>
-	</dependencies>
+
+        <dependency>
+            <groupId>br.com.efipay.efisdk</groupId>
+            <artifactId>sdk-java-apis-efi</artifactId>
+            <version>1.2.2</version>
+        </dependency>
+
+        <dependency>
+            <groupId>io.netty</groupId>
+            <artifactId>netty-handler</artifactId>
+            <version>4.1.100.Final</version> <!-- ou versão compatível com seu projeto -->
+        </dependency>
+
+        <dependency>
+            <groupId>io.projectreactor.netty</groupId>
+            <artifactId>reactor-netty-http</artifactId>
+        </dependency>
+
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webflux</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-core</artifactId>
+            <version>6.4.4.Final</version> <!-- ou a versão compatível com seu projeto -->
+        </dependency>
+
+    </dependencies>
 
 	<build>
 		<plugins>
@@ -133,7 +174,7 @@
 				<artifactId>exec-maven-plugin</artifactId>
 				<version>3.4.1</version> <!-- ou a versão mais recente -->
 				<configuration>
-					<mainClass>br.sapucaians.SapuciansApplication</mainClass> <!-- sua classe com main() -->
+					<mainClass>br.sapucaians.SapucaiansApplication</mainClass> <!-- sua classe com main() -->
 				</configuration>
 			</plugin>
 		</plugins>
